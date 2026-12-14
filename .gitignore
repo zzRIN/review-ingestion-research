@@ -1,0 +1,43 @@
+
+# Ignore credentials and environment variables
+.env
+.env.*
+!.env.example
+credentials.json
+secrets/
+*.pem
+*.key
+
+# Ignore raw datasets and local experiment outputs
+data/
+outputs/
+logs/
+private/
+*.csv
+*.json
+*.jsonl
+*.parquet
+*.xlsx
+
+# Ignore local database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Ignore notebooks to prevent accidental data exposure
+*.ipynb
+.ipynb_checkpoints/
+
+# Ignore Python-generated cache files
+__pycache__/
+*.pyc
+
+# Ignore virtual environments
+.venv/
+venv/
+
+# Ignore local editor settings
+.vscode/
+
+# Ignore macOS-generated files
+.DS_Store
