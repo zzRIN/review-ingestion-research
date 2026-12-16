@@ -196,3 +196,62 @@ print("\nMissing values:")  # Print a heading for missing values.
 print(df.isna().sum())  # Count missing values in each column.
 
 print("\nAverage rating:", df["rating"].mean())  # Calculate the mean customer rating.
+
+
+# Lesson 3.6 — API Authentication
+
+print("\n--- API Authentication ---")  # Print a section heading.
+
+private_url = "http://127.0.0.1:8765/private/reviews"  # Define the protected API endpoint.
+
+
+# Test 1 — Request without authentication
+
+unauthorized_response = requests.get(  # Send a request without a token.
+    private_url,  # Specify the protected endpoint.
+    timeout=10  # Set the network timeout.
+)  # Finish the GET request.
+
+print("Without token:", unauthorized_response.status_code)  # Display the status code.
+print("Response:", unauthorized_response.text)  # Display the error response.
+
+
+# Test 2 — Request with an incorrect token
+
+wrong_headers = {  # Define incorrect authentication credentials.
+    "Authorization": "Bearer wrong-token"  # Provide a fictional invalid token.
+}  # Finish the headers dictionary.
+
+wrong_response = requests.get(  # Send a request with an incorrect token.
+    private_url,  # Specify the protected endpoint.
+    headers=wrong_headers,  # Include the incorrect credentials.
+    timeout=10  # Set the network timeout.
+)  # Finish the GET request.
+
+print("\nWith incorrect token:", wrong_response.status_code)  # Display the status code.
+print("Response:", wrong_response.text)  # Display the error response.
+
+
+# Test 3 — Request with the correct token
+
+auth_headers = {  # Define valid authentication headers.
+    "Accept": "application/json",  # Request a JSON response.
+    "Authorization": "Bearer demo-token"  # Provide the correct fictional token.
+}  # Finish the headers dictionary.
+
+authorized_response = requests.get(  # Send an authenticated GET request.
+    private_url,  # Specify the protected endpoint.
+    params={"limit": 2},  # Request two review records.
+    headers=auth_headers,  # Include valid authentication headers.
+    timeout=10  # Set the network timeout.
+)  # Finish the authenticated request.
+
+print("\nWith correct token:", authorized_response.status_code)  # Display the status code.
+
+authorized_response.raise_for_status()  # Check for HTTP errors.
+
+authorized_data = authorized_response.json()  # Parse the authenticated response.
+
+print("Authorized review count:", authorized_data["count"])  # Display the returned review count.
+
+print("Authentication test completed.")  # Confirm the end of the authentication test.
