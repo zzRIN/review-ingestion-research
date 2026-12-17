@@ -68,9 +68,16 @@ review datasets, and credentials will not be published.
 ## Evidence Status
 
 - Official API documentation: Reviewed
-- Live API accessibility: Pending practical testing
-- Field availability: Pending practical testing
-- Pagination: Documented, pending practical testing
+- Live API accessibility: Practically verified
+- Individual review text: Practically verified
+- Review ID and rating availability: Practically verified
+- Creation timestamps: Practically verified
+- Two-page pagination: Practically verified
+- Short-term repeated retrieval: Practically verified
+- Server-side text filtering: Practically verified
+- Modification timestamp availability: No parseable values observed
+- Long-term incremental collection: Not verified
+- Numerical rate limits: Unconfirmed
 - Commercial usage permission: Unconfirmed
 
 ## Preliminary Assessment
