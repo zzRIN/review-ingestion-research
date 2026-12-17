@@ -286,5 +286,21 @@ if args.extended:  # Run additional tests only when explicitly requested.
 
 summarize_quality(all_records)  # Generate aggregate quality statistics.
 
-print("\nTest completed. No raw review dataset saved.")  # Confirm the end of the experiment.
+# Server-side text filtering test.
 
+if not args.extended:  # Run the filtering test in basic mode.
+
+    print("\n--- Text Filtering Test ---")
+
+    filtered_params = PARAMS.copy()  # Preserve the original parameters.
+
+    filtered_params["filter"] = "without_empty_body"  # Exclude empty reviews.
+
+    time.sleep(2)  # Pause between requests.
+
+    filtered_records, _ = fetch_page(API_URL, filtered_params)  # Retrieve filtered records.
+
+    summarize_quality(filtered_records)  # Evaluate the filtered sample.
+
+
+print("\nTest completed. No raw review dataset saved.")
