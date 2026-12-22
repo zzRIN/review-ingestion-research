@@ -54,12 +54,37 @@ practically verified results throughout the research.
 
 ## Current Status
 
-- [x] Local Python environment setup
-- [x] Repository initialization
-- [ ] Live data source evaluation
-- [ ] Small-scale practical testing
-- [ ] Data quality assessment
+- [x] Local Python development environment
+- [x] Git and GitHub repository initialization
+- [x] REST API and JSON parsing exercises
+- [x] Mock API authentication exercises
+- [x] Initial Mozilla Add-ons API evaluation
+- [x] Mozilla pagination and repeatability tests
+- [x] Mozilla data quality and text filtering tests
+- [ ] Steam API evaluation
+- [ ] Third live data source evaluation
+- [ ] Cross-source comparative assessment
 - [ ] Final source recommendation
+
+## Research Findings
+
+### Mozilla Add-ons
+
+- [API Research](research/mozilla_api.md)
+- [Practical Test Results](reports/mozilla_findings.md)
+- [Experiment Code](experiments/mozilla_reviews.py)
+
+### REST API Fundamentals
+
+- [Practice Exercises](practice/rest_api/README.md)
+
+## Preliminary Findings
+
+Mozilla Add-ons has demonstrated initial technical
+feasibility for collecting structured customer feedback.
+
+Commercial usage permissions and long-term ingestion
+reliability remain unconfirmed.
 
 ## Data Usage and Privacy
 
